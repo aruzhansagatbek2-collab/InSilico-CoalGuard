@@ -8,3 +8,11 @@ def calculate_mgo_dosing(risk):
     if risk > 65:
         return round((risk * 0.05), 2)
     return 0.0
+
+def get_operator_instructions(risk_level):
+    """Generates direct actionable physical steps instead of a simple risk percentage."""
+    if risk_level > 80:
+        return "CRITICAL: Adjust oxygen supply (+5%), reduce furnace temp by 20C, activate MgO dosing."
+    elif risk_level > 60:
+        return "WARNING: Monitor Fe2O3 levels, increase secondary airflow."
+    return "STABLE: Standard operating parameters maintained."
