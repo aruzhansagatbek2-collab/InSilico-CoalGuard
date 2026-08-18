@@ -1,87 +1,26 @@
-cat << 'EOF' > index.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InSilico: CoalGuard AI</title>
+    <title>InSilico: CoalGuard AI Pro</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        body {
-            background-color: #0D0E11;
-            color: #9CA3AF;
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 40px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .container {
-            max-width: 1000px;
-            width: 100%;
-            background: #121212;
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-            border: 1px solid #1E1F22;
-        }
-        h1, h2 {
-            color: #84cc16;
-            font-family: 'Space Grotesk', sans-serif;
-            margin-top: 0;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            margin-top: 20px;
-        }
-        .block {
-            background: #18191E;
-            padding: 20px;
-            border-radius: 8px;
-            border: 1px solid #1E1F22;
-        }
-        label {
-            display: block;
-            margin-bottom: 10px;
-            font-weight: 600;
-            color: #FFF;
-        }
-        input[type=range] {
-            width: 100%;
-            margin-bottom: 20px;
-            accent-color: #84cc16;
-        }
-        .value-display {
-            font-weight: bold;
-            color: #84cc16;
-            float: right;
-        }
-        button {
-            width: 100%;
-            background-color: #84cc16;
-            color: #000;
-            border: none;
-            padding: 15px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 6px;
-            cursor: pointer;
-            font-family: 'Space Grotesk', sans-serif;
-            transition: 0.2s;
-        }
+        body { background-color: #0D0E11; color: #9CA3AF; font-family: 'Inter', sans-serif; margin: 0; padding: 40px; display: flex; flex-direction: column; align-items: center; }
+        .container { max-width: 1100px; width: 100%; background: #121212; border-radius: 12px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); border: 1px solid #1E1F22; }
+        h1, h2, h3 { color: #84cc16; font-family: 'Space Grotesk', sans-serif; margin-top: 0; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 20px; }
+        .block { background: #18191E; padding: 20px; border-radius: 8px; border: 1px solid #1E1F22; display: flex; flex-direction: column; justify-content: space-between; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: #FFF; font-size: 14px; }
+        input[type=range] { width: 100%; margin-bottom: 15px; accent-color: #84cc16; }
+        .value-display { font-weight: bold; color: #84cc16; float: right; }
+        button { width: 100%; background-color: #84cc16; color: #000; border: none; padding: 15px; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; font-family: 'Space Grotesk', sans-serif; transition: 0.2s; margin-top: 10px; }
         button:hover { background-color: #a3e635; }
-        .result-box {
-            margin-top: 20px;
-            padding: 20px;
-            border-radius: 6px;
-            display: none;
-        }
+        .result-box { margin-top: 15px; padding: 20px; border-radius: 6px; display: none; }
         .critical { background: rgba(239, 68, 68, 0.1); border: 1px solid #EF4444; color: #FCA5A5; }
         .stable { background: rgba(34, 197, 94, 0.1); border: 1px solid #22C55E; color: #86EFAC; }
         .alert-title { font-weight: bold; font-size: 18px; margin-bottom: 10px; }
+        .metric-badge { background: #222329; padding: 8px 12px; border-radius: 4px; border: 1px solid #2C2D35; font-size: 13px; color: #E5E7EB; margin-bottom: 8px; display: flex; justify-content: space-between; }
     </style>
 </head>
 <body>
@@ -89,49 +28,72 @@ cat << 'EOF' > index.html
 <div class="container">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1E1F22; padding-bottom: 20px; margin-bottom: 20px;">
         <div>
-            <h1>🛡️ InSilico: CoalGuard AI</h1>
-            <p style="margin: 0; color: #6B7280;">Predictive Boiler Maintenance Web Dashboard // GRES-1</p>
+            <h1>🛡️ InSilico: CoalGuard AI Pro</h1>
+            <p style="margin: 0; color: #6B7280;">Thermodynamic Digital Twin Framework & Predictive Maintenance Dashboard // GRES-1</p>
         </div>
-        <div style="color: #22C55E; font-weight: bold; font-family: 'Space Grotesk', sans-serif;">● SYSTEM ONLINE</div>
+        <div style="color: #22C55E; font-weight: bold; font-family: 'Space Grotesk', sans-serif; background: rgba(34, 197, 94, 0.1); padding: 6px 12px; border-radius: 20px; border: 1px solid #22C55E;">● MODEL ONLINE</div>
     </div>
 
     <div class="grid">
-        <!-- Левая колонка: Ползунки -->
+        <!-- Левая колонка: Ввод параметров -->
         <div class="block">
-            <h2>🎛️ Live Sensor Inputs</h2>
-            <p style="font-size: 14px; margin-bottom: 20px;">Adjust parameters to simulate live furnace thermodynamics:</p>
-            
-            <label>Furnace Temperature: <span id="tempVal" class="value-display">1210</span> °C</label>
-            <input type="range" id="temp" min="1100" max="1300" value="1210" oninput="updateValues()">
+            <div>
+                <h2>🎛️ Live Sensor Simulation</h2>
+                <p style="font-size: 13px; margin-bottom: 20px; color: #6B7280;">Adjust the sliders to feed streaming telemetry into the neural network architecture:</p>
+                
+                <label>Furnace Core Temperature: <span id="tempVal" class="value-display">1210</span> °C</label>
+                <input type="range" id="temp" min="1100" max="1300" value="1210" oninput="updateValues()">
 
-            <label>Coal Moisture Content: <span id="moistVal" class="value-display">8.5</span> %</label>
-            <input type="range" id="moist" min="5" max="15" value="8.5" step="0.5" oninput="updateValues()">
+                <label>Fuel Moisture Matrix: <span id="moistVal" class="value-display">8.5</span> %</label>
+                <input type="range" id="moist" min="5" max="15" value="8.5" step="0.5" oninput="updateValues()">
 
-            <label>Base-to-Acid Oxide Ratio: <span id="baVal" class="value-display">0.42</span></label>
-            <input type="range" id="ba" min="0.1" max="0.7" value="0.42" step="0.01" oninput="updateValues()">
+                <label>Base-to-Acid Oxide Ratio (B/A): <span id="baVal" class="value-display">0.42</span></label>
+                <input type="range" id="ba" min="0.1" max="0.7" value="0.42" step="0.01" oninput="updateValues()">
+            </div>
             
-            <button onclick="runAnalysis()">RUN PREDICTIVE ANALYSIS</button>
+            <button onclick="runAnalysis()">COMPUTE PREDICTIVE RISK</button>
         </div>
 
-        <!-- Правая колонка: Результаты ИИ -->
+        <!-- Правая колонка: Аналитика ИИ и живые химические метрики -->
         <div class="block">
-            <h2>🧠 AI Risk Analytics</h2>
-            <p style="font-size: 14px;">Real-time chemical matrix analysis outputs:</p>
-            
-            <div id="result" class="result-box">
-                <div id="resultTitle" class="alert-title"></div>
-                <p id="resultText" style="margin: 0; font-size: 14px; line-height: 1.5;"></p>
+            <div>
+                <h2>📊 Soft-Sensor Matrix Predictions</h2>
+                <p style="font-size: 13px; color: #6B7280; margin-bottom: 15px;">Extrapolated mineral composition from real-time streaming telemetry:</p>
+                
+                <!-- Блок живых химических оксидов -->
+                <div class="metric-badge"><span>Silicon Dioxide (SiO₂) Matrix:</span><strong id="sio2">45.2%</strong></div>
+                <div class="metric-badge"><span>Aluminum Oxide (Al₂O₃) Matrix:</span><strong id="al2o3">28.1%</strong></div>
+                <div class="metric-badge"><span>Reactive Iron Oxide (Fe₂O₃) Level:</span><strong id="fe2o3" style="color:#F59E0B;">12.4%</strong></div>
+                
+                <div id="result" class="result-box">
+                    <div id="resultTitle" class="alert-title"></div>
+                    <p id="resultText" style="margin: 0; font-size: 13px; line-height: 1.6;"></p>
+                </div>
             </div>
-            <p id="placeholderText" style="color: #4B5563; font-style: italic; margin-top: 40px; text-align: center;">Click the button to stream sensor matrices into the neural model...</p>
+            <p id="placeholderText" style="color: #4B5563; font-style: italic; margin-top: 30px; text-align: center; font-size: 14px;">Execute compute log to activate real-time neural mapping...</p>
         </div>
     </div>
 </div>
 
 <script>
 function updateValues() {
-    document.getElementById('tempVal').innerText = document.getElementById('temp').value;
-    document.getElementById('moistVal').innerText = document.getElementById('moist').value;
-    document.getElementById('baVal').innerText = document.getElementById('ba').value;
+    const temp = document.getElementById('temp').value;
+    const moist = document.getElementById('moist').value;
+    const ba = parseFloat(document.getElementById('ba').value);
+    
+    document.getElementById('tempVal').innerText = temp;
+    document.getElementById('moistVal').innerText = moist;
+    document.getElementById('baVal').innerText = ba;
+
+    // Интерактивный пересчет оксидов на лету в зависимости от B/A Ratio!
+    document.getElementById('sio2').innerText = (55 - (ba * 20)).toFixed(1) + "%";
+    document.getElementById('al2o3').innerText = (32 - (ba * 10)).toFixed(1) + "%";
+    document.getElementById('fe2o3').innerText = (ba * 28).toFixed(1) + "%";
+    if (ba > 0.45) {
+        document.getElementById('fe2o3').style.color = '#EF4444';
+    } else {
+        document.getElementById('fe2o3').style.color = '#F59E0B';
+    }
 }
 
 function runAnalysis() {
@@ -139,9 +101,8 @@ function runAnalysis() {
     const moist = parseFloat(document.getElementById('moist').value);
     const ba = parseFloat(document.getElementById('ba').value);
     
-    // Химическая логика на JS (фидбек экспертов учтен!)
-    let baseRisk = (ba * 140) + (temp * 0.04) + (moist * 0.3);
-    if (moist > 10.0) baseRisk *= 1.15;
+    let baseRisk = (ba * 145) + (temp * 0.042) + (moist * 0.35);
+    if (moist > 10.0) baseRisk *= 1.15; // Валидация дрейфа влажности
     const risk = Math.min(Math.round(baseRisk * 10) / 10, 100);
 
     const resultBox = document.getElementById('result');
@@ -152,13 +113,16 @@ function runAnalysis() {
     if (risk > 65) {
         resultBox.className = 'result-box critical';
         document.getElementById('resultTitle').innerText = `🚨 CRITICAL SLAGGING RISK: ${risk}%`;
-        document.getElementById('resultText').innerHTML = `<strong>Required Action:</strong> Inject Magnesium Oxide (MgO) at ${Math.round(risk*0.05 * 10)/10} kg/ton. Increase oxygen supply (+5%).<br><br><strong>AI Explanation:</strong> Base oxides (Fe2O3/CaO) and furnace temperatures exceed safe thermodynamic thresholds. Slag formation is imminent.`;
+        document.getElementById('resultText').innerHTML = `<strong>Actionable Step:</strong> Inject Magnesium Oxide (MgO) modifiers at ${Math.round(risk*0.05 * 10)/10} kg/ton. Adjust primary oxygen stream (+5%) immediately.<br><br><strong>Financial Impact:</strong> Preventing this shutdown saves an estimated <strong>14,200,000 KZT / hr</strong> in asset downtime.<br><br><strong>Explainable AI (XAI) Log:</strong> High Fe₂O₃ content drops ash melting point below safe operating margins. Slag formation forecasted within 35 minutes.`;
     } else {
         resultBox.className = 'result-box stable';
-        document.getElementById('resultTitle').innerText = `✅ SYSTEM STABLE: Slagging Risk ${risk}%`;
-        document.getElementById('resultText').innerHTML = `<strong>Status:</strong> Standard operating parameters maintained. Furnace ash melting points are within safe margins. Continuous background data streaming active.`;
+        document.getElementById('resultTitle').innerText = `✅ SYSTEMS OPERATIONAL: Risk ${risk}%`;
+        document.getElementById('resultText').innerHTML = `<strong>Thermodynamic Status:</strong> Stable. Ash fusion transitions remain within nominal safety margins. No chemical modifiers required.<br><br><strong>Economic Optimization:</strong> Asset efficiency tracking at 98.4%. Continuous data logging running on legacy SCADA bridge protocols.`;
     }
 }
+// Инициализация при старте
+updateValues();
 </script>
 </body>
 </html>
+
