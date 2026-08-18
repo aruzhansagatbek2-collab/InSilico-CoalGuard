@@ -1,0 +1,164 @@
+cat << 'EOF' > index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InSilico: CoalGuard AI</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0D0E11;
+            color: #9CA3AF;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: #121212;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            border: 1px solid #1E1F22;
+        }
+        h1, h2 {
+            color: #84cc16;
+            font-family: 'Space Grotesk', sans-serif;
+            margin-top: 0;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        .block {
+            background: #18191E;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #1E1F22;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #FFF;
+        }
+        input[type=range] {
+            width: 100%;
+            margin-bottom: 20px;
+            accent-color: #84cc16;
+        }
+        .value-display {
+            font-weight: bold;
+            color: #84cc16;
+            float: right;
+        }
+        button {
+            width: 100%;
+            background-color: #84cc16;
+            color: #000;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: 0.2s;
+        }
+        button:hover { background-color: #a3e635; }
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 6px;
+            display: none;
+        }
+        .critical { background: rgba(239, 68, 68, 0.1); border: 1px solid #EF4444; color: #FCA5A5; }
+        .stable { background: rgba(34, 197, 94, 0.1); border: 1px solid #22C55E; color: #86EFAC; }
+        .alert-title { font-weight: bold; font-size: 18px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1E1F22; padding-bottom: 20px; margin-bottom: 20px;">
+        <div>
+            <h1>🛡️ InSilico: CoalGuard AI</h1>
+            <p style="margin: 0; color: #6B7280;">Predictive Boiler Maintenance Web Dashboard // GRES-1</p>
+        </div>
+        <div style="color: #22C55E; font-weight: bold; font-family: 'Space Grotesk', sans-serif;">● SYSTEM ONLINE</div>
+    </div>
+
+    <div class="grid">
+        <!-- Левая колонка: Ползунки -->
+        <div class="block">
+            <h2>🎛️ Live Sensor Inputs</h2>
+            <p style="font-size: 14px; margin-bottom: 20px;">Adjust parameters to simulate live furnace thermodynamics:</p>
+            
+            <label>Furnace Temperature: <span id="tempVal" class="value-display">1210</span> °C</label>
+            <input type="range" id="temp" min="1100" max="1300" value="1210" oninput="updateValues()">
+
+            <label>Coal Moisture Content: <span id="moistVal" class="value-display">8.5</span> %</label>
+            <input type="range" id="moist" min="5" max="15" value="8.5" step="0.5" oninput="updateValues()">
+
+            <label>Base-to-Acid Oxide Ratio: <span id="baVal" class="value-display">0.42</span></label>
+            <input type="range" id="ba" min="0.1" max="0.7" value="0.42" step="0.01" oninput="updateValues()">
+            
+            <button onclick="runAnalysis()">RUN PREDICTIVE ANALYSIS</button>
+        </div>
+
+        <!-- Правая колонка: Результаты ИИ -->
+        <div class="block">
+            <h2>🧠 AI Risk Analytics</h2>
+            <p style="font-size: 14px;">Real-time chemical matrix analysis outputs:</p>
+            
+            <div id="result" class="result-box">
+                <div id="resultTitle" class="alert-title"></div>
+                <p id="resultText" style="margin: 0; font-size: 14px; line-height: 1.5;"></p>
+            </div>
+            <p id="placeholderText" style="color: #4B5563; font-style: italic; margin-top: 40px; text-align: center;">Click the button to stream sensor matrices into the neural model...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function updateValues() {
+    document.getElementById('tempVal').innerText = document.getElementById('temp').value;
+    document.getElementById('moistVal').innerText = document.getElementById('moist').value;
+    document.getElementById('baVal').innerText = document.getElementById('ba').value;
+}
+
+function runAnalysis() {
+    const temp = parseFloat(document.getElementById('temp').value);
+    const moist = parseFloat(document.getElementById('moist').value);
+    const ba = parseFloat(document.getElementById('ba').value);
+    
+    // Химическая логика на JS (фидбек экспертов учтен!)
+    let baseRisk = (ba * 140) + (temp * 0.04) + (moist * 0.3);
+    if (moist > 10.0) baseRisk *= 1.15;
+    const risk = Math.min(Math.round(baseRisk * 10) / 10, 100);
+
+    const resultBox = document.getElementById('result');
+    const placeholder = document.getElementById('placeholderText');
+    placeholder.style.display = 'none';
+    resultBox.style.display = 'block';
+
+    if (risk > 65) {
+        resultBox.className = 'result-box critical';
+        document.getElementById('resultTitle').innerText = `🚨 CRITICAL SLAGGING RISK: ${risk}%`;
+        document.getElementById('resultText').innerHTML = `<strong>Required Action:</strong> Inject Magnesium Oxide (MgO) at ${Math.round(risk*0.05 * 10)/10} kg/ton. Increase oxygen supply (+5%).<br><br><strong>AI Explanation:</strong> Base oxides (Fe2O3/CaO) and furnace temperatures exceed safe thermodynamic thresholds. Slag formation is imminent.`;
+    } else {
+        resultBox.className = 'result-box stable';
+        document.getElementById('resultTitle').innerText = `✅ SYSTEM STABLE: Slagging Risk ${risk}%`;
+        document.getElementById('resultText').innerHTML = `<strong>Status:</strong> Standard operating parameters maintained. Furnace ash melting points are within safe margins. Continuous background data streaming active.`;
+    }
+}
+</script>
+</body>
+</html>
